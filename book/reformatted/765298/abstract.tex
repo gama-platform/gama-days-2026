@@ -1,0 +1,54 @@
+% Huynh – Next-Generation Infrastructure for GAMA (Sciencesconf 765298).
+% Text: the accepted abstract as printed in the book (Sciencesconf copy).
+% Additional material: QR codes from the author's December 2026 resubmission
+% (GAMA_Days_2026_Report.tex), which otherwise is not used.
+\documentclass{gamadays}
+
+\usepackage[colorlinks=true,urlcolor=blue,linkcolor=blue]{hyperref}
+\usepackage{graphicx}
+\urlstyle{same}
+
+\title{\textbf{Next-Generation Infrastructure for GAMA: IDE Extensions, Containerization, and Mobile Integration}}
+
+\author{Nghi Quang Huynh\up{1}\\[6pt]
+\up{1} Can Tho University}
+
+\date{hqnghi@ctu.edu.vn}
+
+\begin{document}
+
+\maketitle
+
+\begin{keywords}
+Agent-Based Modeling, GAMA Platform, GAML, Visual Studio Code Extension, ARM64 Containerization, 3D Rendering, Android Native Port, Cross-Platform Simulation
+\end{keywords}
+
+\begin{abstract}
+Agent-based modeling (ABM) using the GAMA platform traditionally relies on native desktop installations, creating deployment friction across diverse hardware architectures and cloud-hosted desktop environments. This work presents a next-generation infrastructure suite designed to modernize and expand the GAMA ecosystem across three critical domains: developer tooling, containerized execution, and mobile deployment. First, we introduce a Visual Studio Code extension that brings real-time GAML syntax validation, language support, and modern IDE ergonomics to developers outside the native GAMA UI. Second, we present an ARM64-optimized Linux container environment hosting the full-featured GAMA platform---including complete 3D display and rendering capabilities---enabling reproducible, desktop-grade GUI execution on low-power embedded hardware and cloud infrastructure without functional compromise. Third, we demonstrate a native Android port of the GAMA engine, bringing portable, on-device agent-based simulation to mobile platforms without reliance on remote server connections. Together, these tools reduce setup overhead, streamline GAML development, and extend full-featured agent-based modeling across edge, cloud, and mobile environments.
+\end{abstract}
+
+\begin{additionnalMaterial}
+Scan a code or click its label.
+
+\vspace{4pt}
+\begin{center}
+\begin{minipage}[t]{0.23\textwidth}\centering
+\href{https://github.com/hqnghi88/agama}{\includegraphics[width=1.0in]{qr/github.png}}\\[3pt]
+\href{https://github.com/hqnghi88/agama}{Source \& videos}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.23\textwidth}\centering
+\href{https://marketplace.visualstudio.com/items?itemName=hqnghi88.gaml-for-vscode}{\includegraphics[width=1.0in]{qr/vscode.png}}\\[3pt]
+\href{https://marketplace.visualstudio.com/items?itemName=hqnghi88.gaml-for-vscode}{VS Code extension}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.23\textwidth}\centering
+\href{https://play.google.com/store/apps/details?id=com.simulation.mobile}{\includegraphics[width=1.0in]{qr/mobile.png}}\\[3pt]
+\href{https://play.google.com/store/apps/details?id=com.simulation.mobile}{GAMA Mobile}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.23\textwidth}\centering
+\href{https://play.google.com/store/apps/details?id=com.gama.nativeapp}{\includegraphics[width=1.0in]{qr/native.png}}\\[3pt]
+\href{https://play.google.com/store/apps/details?id=com.gama.nativeapp}{GAMA Native}
+\end{minipage}
+\end{center}
+\end{additionnalMaterial}
+
+\end{document}

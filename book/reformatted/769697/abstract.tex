@@ -1,0 +1,35 @@
+% Dziedzic – Iterated Prisoner's Dilemma (Sciencesconf 769697), re-typeset from
+% the Sciencesconf copy. Change: body text at the template's 10pt (was 8pt),
+% no paragraph indentation. Text as submitted.
+\documentclass{gamadays}
+
+\title{\textbf{From Iterated Prisoner's Dilemma to Design Standards:\\Which Laws of Cooperation Hold When Combined?}}
+
+\author{S. Dziedzic\up{1}, M. Szarejko\up{1}\\[6pt]
+\up{1} Wrocław University of Science and Technology, Faculty of Architecture}
+
+\date{szymon.dziedzic@pwr.edu.pl, maciej.szarejko@pwr.edu.pl}
+
+\begin{document}
+
+\maketitle
+
+\begin{keywords}
+evolutionary game theory, iterated Prisoner's Dilemma, agent-based modelling, psychoergonomics, architectural design
+\end{keywords}
+
+\begin{abstract}
+Evolved patterns of cooperation and socialisation, formalised in evolutionary game theory (EGT), are increasingly invoked to explain how the built environment shapes social behaviour. Before such patterns can inform design standards, one step of the translational path is rarely taken: checking whether the theories they rest on are compatible with one another.
+
+EGT offers a common language for this test. Many behavioural-biology models of cooperation have been written in game-theoretic form, which translates directly into autonomous agents and GAMA submodels, although spatial and individual-level implementation can change their predictions. Direct reciprocity, a central route to cooperation among non-kin, hinges on memory: individuals must recognise one another, remember past encounters, and track each partner as a separate, ongoing game. Axelrod's iterated Prisoner's Dilemma made this one of the founding problems of agent-based modelling.
+
+Decades of such models, together with empirical work, have produced regularities often cited as general. Under frequency-dependent selection, populations can stabilise with a minority of defectors, a result some authors link to the prevalence of psychopathy. Unconditional altruists persist only under specific conditions, such as drift, mutation or spatial clustering. Hamilton's rule ($rB > C$), in its predictive form, states when selection favours helping relatives. Dunbar's number posits a cognitive limit on stable relationships. These regularities were largely established separately, and several remain contested. Using them jointly to inform design silently assumes their mutual compatibility, the horizontal compatibility problem that arises at every stage of psychoergonomic translation.
+
+We address it with a Spatial Iterated Prisoner's Dilemma (SIPD) model in GAMA/GAML. Agents move through a GIS-based street network and either follow classical strategies, including unconditional cooperators and defectors, or learn through Q-learning with location-reputation states and a decaying character anchor. A disorder field couples behaviour to place. We extend this testbed with two switchable modules: a cap on partner memory operationalising Dunbar's limit, and an evolutionary strategy-update rule that lets the shares of defectors and altruists emerge rather than be seeded. Relatedness-weighted payoffs, needed to test Hamilton's rule, are the next planned module. An ablation design tests the modules in combination.
+
+The question is whether these regularities reinforce one another or whether the combined model breaks down. The model tests internal consistency, not empirical truth: a breakdown may reflect conflicting assumptions or implementation choices, including spatial structure itself, and identifying which is part of the result. Regularities that survive combination are candidates for robust design constants; those that conflict are better treated as context-dependent parameters requiring empirical calibration. Either outcome yields falsifiable hypotheses of the kind a science of architectural design requires, narrowing in silico what must later be tested with people.
+
+We present the model architecture, the design of the compatibility experiment and first results of the extended model, showing how GAMA's species and experiment facilities support modular switching of theoretical assumptions. Dunbar's limit, in particular, opens a route from cooperation dynamics to spatial measures of neighbourhood resilience.
+\end{abstract}
+
+\end{document}

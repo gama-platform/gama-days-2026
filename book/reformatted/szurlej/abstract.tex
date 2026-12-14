@@ -1,0 +1,64 @@
+% Szurlej – Habit Formation in Urban Green Infrastructures (SAS). No Sciencesconf
+% id in abstracts.pdf; toc.json keys it as "szurlej". Re-typeset from the
+% Sciencesconf copy with the template: Keywords and Abstract as headings
+% (Keywords was inline, Abstract had no heading), 10pt Times body (was 11pt
+% Computer Modern), no paragraph indentation. Figures 1 and 2 are cropped from
+% the original (fig1.pdf, fig2.pdf). No email in the submission. Text as submitted.
+\documentclass{gamadays}
+\usepackage{graphicx}
+
+\title{\textbf{Simulating Habit Formation in Urban Green Infrastructures:\\A Spatial Anchor Mechanism in the Strolling Activity Simulator (SAS)}}
+
+\author{Mikołaj Szurlej\\[6pt]
+Wrocław University of Science and Technology, Faculty of Architecture, Wrocław, Poland}
+
+\date{}
+
+\begin{document}
+
+\maketitle
+
+\begin{keywords}
+agent-based modelling, GAMA platform, green infrastructure, spatial anchors, habit formation, urban morphology
+\end{keywords}
+
+\begin{abstract}
+Cities still plan green space by counting it: square metres per resident, or the distance from home to the nearest park, as in the 300 m element of the 3-30-300 rule (Konijnendijk, 2023). Such counts describe geometry. They do not say whether people will walk.
+
+The Strolling Activity Simulator (SAS; Szurlej, 2025), written in GAML and run in GAMA (Taillandier et al., 2019), tests this with agents. Each agent is a resident with a home, walking a pedestrian network at a one-minute step. A walking habit grows from repeated contact with green or blue space: the more time an agent has walked beside it, the more often it sets out and the longer it stays out. The rules are calibrated to universal data from reviews, not to any city, and the model needs only geometry from OpenStreetMap: buildings, paths, green space and water. SAS is explanatory, not predictive. It is evaluated by pattern-oriented modelling (Grimm et al., 2005): the share of regular walkers rises and then slows, and 18 to 37\% of residents meet the WHO guideline, in or just below the 20 to 40\% used as a criterion.
+
+SAS 2.0 adds a spatial anchor mechanism. An anchor is a place an agent has reached and keeps returning to. At the start of each walk the agent either explores a new destination, with a probability that falls as it knows more places, or returns to a known one, following the exploration and preferential return model of Song et al. (2010). A distant destination is less likely to be chosen than a near one.
+
+We ran batch experiments in four European cities of different form: Cork, Ghent, Göteborg and Girona (windows of $3 \times 3$ km, 1000 agents, 180 simulated days, five to seven seeds per layout, 330 runs in all). Each city had five layouts: the existing green and blue space, a corridor along the water, and islands of the same area drawn in three sizes (Figure 1). Every addition raised the share of residents walking 30 minutes a day, by 17 to 81\%. No form won everywhere. The corridor led clearly only in Ghent, where housing lines the rivers. Elsewhere the gap between corridor and islands was smaller than the gap between two drawings of the islands. The anchors suggest why: islands brought more residents to green space at all, and the corridor gave those who already walked more places to return to. Reach within 300 m sorted the island layouts in the order of the model, but it placed the corridor last in every city, where the model placed it first in two (Figure 2).
+
+The outcome followed the individual layout of each city, not the idea behind it and not the rule. A model built on a few universal rules can test such layouts before they are built.
+\end{abstract}
+
+\subsection*{References}
+{\small
+Grimm, V., Revilla, E., Berger, U., et al. (2005). Pattern-oriented modeling of agent-based complex systems: lessons from ecology. \textit{Science} 310, 987--991.
+
+Konijnendijk, C.C. (2023). Evidence-based guidelines for greener, healthier, more resilient neighbourhoods: introducing the 3--30--300 rule. \textit{Journal of Forestry Research} 34, 821--830.
+
+Song, C., Koren, T., Wang, P., Barabási, A.-L. (2010). Modelling the scaling properties of human mobility. \textit{Nature Physics} 6, 818--823.
+
+Szurlej, M. (2025). \textit{Symulator aktywności spacerowej (SAS) do pomiaru efektywności zdrowotnej miejskich przestrzeni rekreacyjnych} [Strolling Activity Simulator (SAS) for measuring the health effectiveness of urban recreational spaces]. PhD dissertation, Wrocław University of Science and Technology.
+
+Taillandier, P., Gaudou, B., Grignard, A., et al. (2019). Building, composing and experimenting complex spatial models with the GAMA platform. \textit{GeoInformatica} 23, 299--322.
+}
+
+\begin{figure}[p]
+\centering
+\includegraphics[width=0.8\textwidth]{fig1.pdf}
+
+\vspace{4pt}
+\small\textbf{Figure 1:} The five layouts (columns) in each city (rows): existing green and blue space, the same area added as large islands, islands and small islands, and a corridor along the water. The added green space is in bright colour, with its net area and the number of separate areas.
+
+\vspace{18pt}
+\includegraphics[width=0.6\textwidth]{fig2.pdf}
+
+\vspace{4pt}
+\small\textbf{Figure 2:} Share of homes within 300 m of green or blue space against the simulated share of residents walking at least 30 minutes a day. Each point is one layout (mean $\pm$ SD across seeds).
+\end{figure}
+
+\end{document}

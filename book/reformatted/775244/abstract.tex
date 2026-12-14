@@ -1,0 +1,61 @@
+% Soulé – GAMAX (Sciencesconf 775244), re-typeset from the Sciencesconf copy.
+% Change: body text at the template's 10pt (was 9pt). Figure 1 is cropped from
+% the original (fig1.pdf). Text as submitted.
+\documentclass{gamadays}
+\usepackage{graphicx}
+\usepackage{placeins}
+\usepackage[hidelinks]{hyperref}
+\urlstyle{same}
+
+\title{\textbf{GAMAX: Compiling GAML Models to JAX for Faster Simulations}}
+
+\author{Julien Soulé\\[6pt]
+Université Toulouse Capitole, IRIT, 31000 Toulouse, France}
+
+\date{julien.soule@irit.fr}
+
+\begin{document}
+
+\maketitle
+
+\begin{keywords}
+Agent-based simulation; GAML; Compilation; JAX; Differential testing; GAMA Platform
+\end{keywords}
+
+\begin{abstract}
+A modeling study in GAMA rarely relies on a single run: estimating stochastic variability, exploring parameters, or calibrating a model all require many simulations, and their cost quickly becomes a bottleneck [6]. Array-oriented frameworks such as JAX [3] make repeated executions cheap by compiling pure functions, as JaxMARL shows for multi-agent environments [5]. Moving a GAML model to such a backend, however, raises a question that speed alone cannot answer: is the faster program still simulating the same model?
+
+ABM compilers such as OpenABL [1] and GPU frameworks such as FLAME GPU 2 [4] reach high performance, but from their own languages, not from existing GAML models. JAX versions of models are usually rewritten by hand and must be validated again for every model, while interoperability layers such as gama-pettingzoo [2] keep the native engine in the loop.
+
+We present GAMAX (Figure 1), a compiler that automatically translates a supported subset of GAML into standalone Python/JAX simulations. Sources, imports and assets are left unchanged; an external configuration only selects parameters, seeds and capacities. Since GAMA executes agents one after the other, ordered selections, births, deaths and conditional random draws all depend on this sequence. GAMAX therefore lowers each model through a typed intermediate representation that makes the order of effects and random draws explicit, so that agent scheduling and identities follow the native engine. Constructs outside the supported subset are rejected with a diagnostic that points to the offending location, rather than being silently approximated. An optional optimizer then applies generic rewrites only when their premises hold. Premises that depend on the simulation state are checked at run time, and the original computation is used otherwise. The generated module exposes reset and transition functions and runs without GAMA or a Java virtual machine.
+
+The native GAMA engine is used as a differential oracle. Both engines run the same configurations and seeds, and their states, identities and outputs are compared cycle by cycle. We evaluate GAMAX on six complete models from the official GAMA library: spatial SIR, Schelling, Boids, a one-road traffic model, predator--prey and ant foraging. Against GAMA 2025.06.4 on ten seeds and 100 cycles, the generated programs reproduce all discrete states and agent identities exactly, and all 265,947,945 compared floating-point values stay within fixed tolerances. Performance is measured only on these conforming configurations, and the measured time includes compilation and startup costs. Across two CPU campaigns totalling 840 trajectories, once startup is amortized, every model runs faster than GAMA when frames are rendered, by factors between 1.06 and 7.63. Without rendering, Schelling remains slower than GAMA.
+
+These results show that a scoped GAML-to-JAX compiler can speed up existing models while preserving their native trajectories. Because the six models also guided the development of the compiler, generalization to arbitrary GAML programs remains to be established. At GAMA Days, we will present the approach, show a model being compiled and checked against GAMA, and discuss with the community which GAML constructs and models should be supported next.
+\end{abstract}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\textwidth]{fig1.pdf}
+
+\vspace{4pt}
+\small\textbf{Figure 1:} Overview of GAMAX. An unchanged GAML model is compiled into a standalone JAX simulation; constructs outside the supported subset are rejected with a located diagnostic. The native GAMA engine serves as an oracle: both runs are compared cycle by cycle, and only conforming configurations enter performance measurements. The speedup is the geometric mean over the six models of the batch-time ratio with rendering.
+\end{figure}
+\FloatBarrier
+
+\subsection*{References}
+{\small
+[1] Biagio Cosenza, Nikita Popov, Ben Juurlink, Paul Richmond, Mozhgan Kabiri Chimeh, Carmine Spagnuolo, Gennaro Cordasco, and Vittorio Scarano. 2021. Easy and Efficient Agent-Based Simulations with the OpenABL Language and Compiler. \textit{Future Generation Computer Systems} 116 (2021), 61--75. doi:10.1016/j.future.2020.10.014
+
+[2] GAMA Platform. 2026. gama-pettingzoo: A Python Library to Make GAMA Agents Controllable through PettingZoo. Documentation snapshot accessed October 12, 2026. \url{https://github.com/gama-platform/gama-pettingzoo}
+
+[3] JAX Developers. 2026. JAX Documentation: Quickstart. Documentation snapshot accessed October 12, 2026. \url{https://docs.jax.dev/en/latest/quickstart.html}
+
+[4] Paul Richmond, Robert Chisholm, Peter Heywood, Mozhgan Kabiri Chimeh, and Matthew Leach. 2023. FLAME GPU 2: A Framework for Flexible and Performant Agent Based Simulation on GPUs. \textit{Software: Practice and Experience} 53, 8 (2023), 1659--1680. doi:10.1002/spe.3207
+
+[5] Alexander Rutherford, Benjamin Ellis, Matteo Gallici, Jonathan Cook, Andrei Lupu, Gardar Ingvarsson, Timon Willi, Ravi Hammond, Akbir Khan, Christian Schroeder de Witt, Alexandra Souly, Saptarashmi Bandyopadhyay, Mikayel Samvelyan, Minqi Jiang, Robert Tjarko Lange, Shimon Whiteson, Bruno Lacerda, Nick Hawes, Tim Rocktäschel, Chris Lu, and Jakob N. Foerster. 2024. JaxMARL: Multi-Agent RL Environments and Algorithms in JAX. In \textit{Advances in Neural Information Processing Systems}, Vol. 37. \url{https://arxiv.org/abs/2311.10090}
+
+[6] Patrick Taillandier, Benoit Gaudou, Arnaud Grignard, Quang-Nghi Huynh, Nicolas Marilleau, Philippe Caillou, Damien Philippon, and Alexis Drogoul. 2019. Building, Composing and Experimenting Complex Spatial Models with the GAMA Platform. \textit{GeoInformatica} 23, 2 (2019), 299--322. doi:10.1007/s10707-018-00339-6
+}
+
+\end{document}

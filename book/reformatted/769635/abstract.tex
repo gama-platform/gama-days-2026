@@ -1,0 +1,44 @@
+% Huong Ngan Vu – Evacuation Scenarios, 2020 Flood (Sciencesconf 769635),
+% re-typeset from the Sciencesconf copy. Change: template class and Times font
+% (was Computer Modern, another class, with its own page numbers). Figures 1 and
+% 2 are cropped from the original (fig1.pdf, fig2.pdf). Text as submitted.
+\documentclass{gamadays}
+\usepackage{graphicx}
+
+\title{\textbf{Comparative Analysis of Evacuation Scenarios using Agent-based Modelling: The 2020 Flood Event in Vietnam}}
+
+\author{V.H. Ngan\up{1}, N.H. Truong\up{2}, A. Grignard\up{3}, N.N. Doanh\up{4}, D.N. Quang\up{1}\\[6pt]
+\up{1} Thuyloi University, Department of Science, Technology and International Cooperation\\
+\up{2} Hanoi University of Science and Technology\\
+\up{3} French National Research Institute for Sustainable Development (IRD), ACROSS laboratory\\
+\up{4} VinUniversity, Center of Environmental Intelligence}
+
+\date{ngan.vh@tlu.edu.vn}
+
+\begin{document}
+
+\maketitle
+
+\begin{keywords}
+Agent-based modelling; GAMA; Flood evacuation; Evacuation scenarios; Dong Hoi
+\end{keywords}
+
+\begin{abstract}
+Evacuation simulation and optimization are urgently needed in Vietnam, where floods have become the country's most devastating disaster and residents' evacuation behaviour remains largely subjective, lacking solid evidence to identify safe zones. This research presents an agent-based model (ABM), developed on the GAMA platform, that couples dynamic hydraulic flood progression with urban resident evacuation behaviour during the 2020 flood in Dong Hoi ward, Quang Tri Province. Using empirical flood depth and velocity data from this event, the model integrates a shapefile of approximately 41,000 buildings and the surrounding road network, and implements a non-linear hydraulic mechanism in which local inundation depth and flow velocity at each building scale dynamically with the global water level. Agent decision-making draws on a well-validated pedestrian instability function together with flood indicators, building attributes, and travel distance. Comparative analysis shows that Scenario 2 (Centralized Evacuation to People's Committee offices and schools) significantly outperforms Scenario 1 (Free Evacuation to the nearest available building), achieving a safety rate of 96.4\% compared to only 58.5\% under free evacuation, in which independent evacuation causes a higher casualty ratio. The model captures the spatial-temporal bottlenecks of urban emergency logistics and demonstrates that structured, public-shelter-led evacuation strategies substantially improve survivability. These findings provide an analytical foundation for further research into evacuation behaviour and support the design of optimized spatial guidance, in particular by identifying and pairing vulnerable residential zones with their nearest designated safe houses (shelters and private residences)
+\end{abstract}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.6\textwidth]{fig1.pdf}
+
+\vspace{2pt}
+\small\textbf{Fig. 1} Scenario: Free evacuation
+
+\vspace{12pt}
+\includegraphics[width=0.6\textwidth]{fig2.pdf}
+
+\vspace{2pt}
+\small\textbf{Fig. 2} Scenario: Centralized evacuation
+\end{figure}
+
+\end{document}

@@ -3,21 +3,27 @@
 Inputs (this folder):
   cover.tex      cover page
   toc.tex        table of contents layout
-  toc.json       one entry per abstract: printed page number, title, authors
-  abstracts.pdf  the abstracts; its first page carries printed number 2
+  toc.json       one entry per abstract, in book order: Sciencesconf id (or, for a
+                 submission without id, a "key" naming its files), title,
+                 authors; its printed page number is rewritten by this script
+  abstracts.pdf  the abstracts as exported by Sciencesconf, in toc.json order
   originals/     optional: authors' PDFs named by Sciencesconf id (767597.pdf),
-                 replacing that submission's pages where Sciencesconf's copy lost text
+                 used whole instead of that submission's pages
+  reformatted/   optional: abstracts re-typeset with the template, named by
+                 Sciencesconf id; used before originals/
 Outputs:
+  toc.json                             page numbers updated
   ../public/book-gamadays2026-en.pdf   the book, served by the website
   ../public/images/book-cover.png      cover thumbnail for the website
   ../src/data/book.json                contents list for the website's book page
 
-Printed page numbers of the abstracts are kept; cover and contents get roman
-page labels. Contents entries and PDF bookmarks point to the abstracts.
-Sciencesconf stamps each number at a fixed bottom-centre spot; where it lands on
-the abstract's text or figures, the printed number is removed (the page label
-still carries it). Its rule across the top of the page is kept only on the first
-page of each abstract.
+Each submission's pages come from reformatted/<id>.pdf, else originals/<id>.pdf,
+else abstracts.pdf, so a replacement may have more or fewer pages than the
+Sciencesconf copy. Page numbers are recomputed: Sciencesconf's printed number and
+top rule are removed and the book stamps its own number at the bottom centre
+(skipped where it would land on the abstract's content) and a rule across the
+top of each abstract's first page. Cover and contents get roman page labels.
+Contents entries and PDF bookmarks point to the abstracts.
 Run: python build_book.py   (needs lualatex and PyMuPDF)
 """
 import json
@@ -29,12 +35,22 @@ import pymupdf
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parent
+TOC = HERE / "toc.json"
 OUT = ROOT / "public" / "book-gamadays2026-en.pdf"
 COVER_PNG = ROOT / "public" / "images" / "book-cover.png"
 SITE_JSON = ROOT / "src" / "data" / "book.json"
 FIRST_PRINTED = 2  # printed number of the first abstracts page
 
 LATEX_ESCAPES = {"&": r"\&", "%": r"\%", "#": r"\#", "_": r"\_", "$": r"\$"}
+
+# Where the book stamps its own marks, in page coordinates (origin top-left),
+# at the spots Sciencesconf used: number baseline 54 pt above the bottom edge,
+# rule 58 pt below the top edge.
+NUMBER_BASELINE = 54.018
+NUMBER_SIZE = 10
+RULE_Y = 58.03
+RULE_X = (72, 525.543)
+RULE_WIDTH = 0.398
 
 
 def tex_escape(s: str) -> str:
@@ -45,39 +61,6 @@ def tex_escape(s: str) -> str:
 # written as "... 54.018 Td [(34)]TJ" or "... 54.018007 Tm /cmr10 10.9 Tf [<0038003b>]TJ".
 NUMBER_TJ = re.compile(rb"(54\.018\d*\s+T[dm]\s*(?:/\S+\s+[\d.]+\s+Tf\s*)?)\[[^\]]*\]\s*TJ")
 
-
-def number_box(page: pymupdf.Page, printed: int) -> pymupdf.Rect:
-    (box,) = [pymupdf.Rect(w[:4]) for w in page.get_text("words")
-              if w[4] == str(printed) and w[1] > 770 and 280 < w[0] < 310]
-    return box
-
-
-def number_clashes(page: pymupdf.Page, printed: int) -> bool:
-    """True if the number sits on a line of text, an image or a drawing.
-
-    Words up to 6 pt to the side count: on some pages the letters under the
-    number are missing, leaving the number inside a gap of the line.
-    """
-    num = number_box(page, printed)
-    others = [pymupdf.Rect(w[:4]) for w in page.get_text("words")]
-    others += [pymupdf.Rect(im["bbox"]) for im in page.get_image_info()]
-    others += [dr["rect"] for dr in page.get_drawings()
-               if dr["rect"].get_area() < 0.5 * page.rect.get_area()]  # not the page background
-    return any(
-        r != num
-        and min(r.y1, num.y1) - max(r.y0, num.y0) > 0.3 * num.height
-        and r.x0 < num.x1 + 6 and r.x1 > num.x0 - 6
-        for r in others
-    )
-
-
-def drop_number(doc: pymupdf.Document, page: pymupdf.Page) -> None:
-    hits = [(x, s) for x in page.get_contents()
-            for s in [doc.xref_stream(x)] if NUMBER_TJ.search(s)]
-    (xref, stream), = hits
-    doc.update_stream(xref, NUMBER_TJ.sub(rb"\1[]TJ", stream, count=1))
-
-
 # Sciencesconf rule across the top of every page, 58 pt from the top edge, written as
 # "0 0 m 453.543 0 l S" (after a translation) or "72 783.864 m 525.543 783.864 l .398 w 0 0 0 RG S".
 RULE_STROKE = re.compile(
@@ -85,44 +68,99 @@ RULE_STROKE = re.compile(
 )
 
 
-def drop_rule(doc: pymupdf.Document, page: pymupdf.Page) -> None:
-    """Keep the rule's path but end it with "n" (no painting) instead of "S" (stroke)."""
-    hits = [(x, s) for x in page.get_contents()
-            for s in [doc.xref_stream(x)] if RULE_STROKE.search(s)]
-    (xref, stream), = hits
-    doc.update_stream(xref, RULE_STROKE.sub(rb"\1\2n", stream, count=1))
+def drop_sciencesconf_marks(doc: pymupdf.Document, page: pymupdf.Page) -> None:
+    """Blank Sciencesconf's printed number and end its rule with "n" (no painting)."""
+    for xref in page.get_contents():
+        stream = doc.xref_stream(xref)
+        new = NUMBER_TJ.sub(rb"\1[]TJ", stream, count=1)
+        new = RULE_STROKE.sub(rb"\1\2n", new, count=1)
+        if new != stream:
+            doc.update_stream(xref, new)
 
 
-# Sciencesconf draws the submitted page as one form XObject: "q a 0 0 d e f cm /Fm1 Do Q".
-PLACED_FORM = re.compile(rb"q\s+([\d.]+)\s+0\s+0\s+([\d.]+)\s+(-?[\d.]+)\s+(-?[\d.]+)\s+cm\s+/(\w+)\s+Do\s+Q")
+# Sciencesconf embeds each submitted page as a form XObject named after the file.
+SUBMISSION_FILE = re.compile(r"/PTEX\.FileName \(\./(\d+)\.pdf\)")
 
 
-def use_original(doc: pymupdf.Document, page: pymupdf.Page) -> str | None:
-    """Swap the embedded submission for the author's PDF in originals/, if there is one.
+def submissions(doc: pymupdf.Document) -> list[tuple[str | None, list[int]]]:
+    """Sciencesconf id and page indices of each submission, in document order.
 
-    The original goes at the same place and in the same drawing order, under
-    Sciencesconf's rule and number. Returns the original's file name when swapped.
+    A few pages carry their content directly instead of an embedded file; a run
+    of such pages is one submission without a known id.
     """
-    for xref, name, _, bbox in page.get_xobjects():
-        obj = doc.xref_object(xref)
-        file = re.search(r"/PTEX\.FileName \(\./(\d+\.pdf)\)", obj)
-        if file and (HERE / "originals" / file.group(1)).exists():
-            break
-    else:
-        return None
-    pno = int(re.search(r"/PTEX\.PageNumber (\d+)", obj).group(1)) - 1
-    hits = [(x, s, m) for x in page.get_contents()
-            for s in [doc.xref_stream(x)] for m in [PLACED_FORM.search(s)]
-            if m and m.group(5).decode() == name]
-    (cxref, stream, m), = hits
-    a, d, e, f = (float(v) for v in m.group(1, 2, 3, 4))
-    x0, y0, x1, y1 = bbox  # PDF coordinates, origin bottom-left
-    H = page.rect.height
-    target = pymupdf.Rect(e + a * x0, H - (f + d * y1), e + a * x1, H - (f + d * y0))
-    doc.update_stream(cxref, stream[:m.start()] + stream[m.end():])
-    page.show_pdf_page(target, pymupdf.open(HERE / "originals" / file.group(1)), pno,
-                       keep_proportion=False, overlay=False)
-    return file.group(1)
+    groups: list[tuple[str | None, list[int]]] = []
+    for i, page in enumerate(doc):
+        ids = {m.group(1) for xref, *_ in page.get_xobjects()
+               for m in [SUBMISSION_FILE.search(doc.xref_object(xref))] if m}
+        assert len(ids) <= 1, f"page {i + 1}: several submissions {ids}"
+        sid = ids.pop() if ids else None
+        if groups and groups[-1][0] == sid:
+            groups[-1][1].append(i)
+        else:
+            groups.append((sid, [i]))
+    return groups
+
+
+def free(page: pymupdf.Page, area: pymupdf.Rect) -> bool:
+    """True if no text, image or drawing of the page overlaps the area."""
+    others = [pymupdf.Rect(w[:4]) for w in page.get_text("words")]
+    others += [pymupdf.Rect(im["bbox"]) for im in page.get_image_info()]
+    others += [dr["rect"] for dr in page.get_drawings()
+               if dr["rect"].get_area() < 0.5 * page.rect.get_area()]  # not the page background
+    return not any(r.intersects(area) for r in others)
+
+
+def stamp_number(page: pymupdf.Page, printed: int) -> bool:
+    text = str(printed)
+    width = pymupdf.get_text_length(text, fontname="tiro", fontsize=NUMBER_SIZE)
+    y = page.rect.height - NUMBER_BASELINE
+    x = (page.rect.width - width) / 2
+    if not free(page, pymupdf.Rect(x - 6, y - NUMBER_SIZE, x + width + 6, y + 3)):
+        return False
+    page.insert_text((x, y), text, fontname="tiro", fontsize=NUMBER_SIZE)
+    return True
+
+
+def stamp_rule(page: pymupdf.Page) -> bool:
+    if not free(page, pymupdf.Rect(RULE_X[0], RULE_Y - 2, RULE_X[1], RULE_Y + 2)):
+        return False
+    page.draw_line((RULE_X[0], RULE_Y), (RULE_X[1], RULE_Y), width=RULE_WIDTH)
+    return True
+
+
+def assemble(toc: list[dict]) -> pymupdf.Document:
+    """The abstracts part of the book; sets each toc entry's printed page."""
+    abstracts = pymupdf.open(HERE / "abstracts.pdf")
+    groups = submissions(abstracts)
+    assert len(groups) == len(toc), f"{len(groups)} submissions in abstracts.pdf, {len(toc)} in toc.json"
+    body = pymupdf.open()
+    sources = []
+    for entry, (sid, pages) in zip(toc, groups):
+        assert entry.get("id") == sid, f"toc.json id {entry.get('id')} vs abstracts.pdf {sid}: {entry['title']}"
+        entry["page"] = FIRST_PRINTED + body.page_count
+        key = sid or entry.get("key")  # "key": file name for a submission without id
+        for folder in ("reformatted", "originals"):
+            if key and (file := HERE / folder / f"{key}.pdf").exists():
+                body.insert_pdf(pymupdf.open(file))
+                sources.append(f"{entry['page']} {folder}/{file.name}")
+                break
+        else:
+            for i in pages:
+                drop_sciencesconf_marks(abstracts, abstracts[i])
+            body.insert_pdf(abstracts, from_page=pages[0], to_page=pages[-1])
+    print("replaced submissions:", sources)
+
+    first_pages = {e["page"] for e in toc}
+    unnumbered, unruled = [], []
+    for i, page in enumerate(body):
+        printed = FIRST_PRINTED + i
+        if not stamp_number(page, printed):
+            unnumbered.append(printed)
+        if printed in first_pages and not stamp_rule(page):
+            unruled.append(printed)
+    print("no page number (would overlap content):", unnumbered)
+    print("no top rule (would overlap content):", unruled)
+    return body
 
 
 def lualatex(name: str) -> None:
@@ -134,7 +172,10 @@ def lualatex(name: str) -> None:
 
 
 def main() -> None:
-    toc = json.loads((HERE / "toc.json").read_text(encoding="utf-8"))
+    toc = json.loads(TOC.read_text(encoding="utf-8"))
+    body = assemble(toc)
+    TOC.write_text(json.dumps(toc, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
+
     (HERE / "toc-entries.tex").write_text(
         "\n".join(
             f"\\entry{{{e['page']}}}{{{tex_escape(e['title'])}}}{{{tex_escape(e['authors'])}}}"
@@ -149,21 +190,7 @@ def main() -> None:
     book.insert_pdf(pymupdf.open(HERE / "cover.pdf"))
     book.insert_pdf(pymupdf.open(HERE / "toc.pdf"))
     front = book.page_count
-    abstracts = pymupdf.open(HERE / "abstracts.pdf")
-    first_pages = {e["page"] for e in toc}
-    dropped, swapped = [], []
-    for i, page in enumerate(abstracts):
-        printed = FIRST_PRINTED + i
-        if original := use_original(abstracts, page):
-            swapped.append(f"{printed} ({original})")
-        if printed not in first_pages:
-            drop_rule(abstracts, page)
-        if number_clashes(page, printed):
-            drop_number(abstracts, page)
-            dropped.append(printed)
-    print("pages from authors' originals:", swapped)
-    print("page number removed (overlaps content):", dropped)
-    book.insert_pdf(abstracts)
+    book.insert_pdf(body)
 
     def physical(printed: int) -> int:  # 0-based index in the book
         return front + printed - FIRST_PRINTED
@@ -205,7 +232,7 @@ def main() -> None:
     book.save(tmp, garbage=3, deflate=True)
     book.close()
     tmp.replace(OUT)
-    print(f"{OUT.name}: {front} front pages + abstracts")
+    print(f"{OUT.name}: {front} front pages + {body.page_count} abstract pages")
 
 
 if __name__ == "__main__":

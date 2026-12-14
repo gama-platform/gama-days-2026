@@ -1,0 +1,72 @@
+% Sabaj – Autistic Spatial Related Experience (Sciencesconf 771973), re-typeset
+% from the Sciencesconf copy. Changes: the "Additional material" section, which
+% only held the template's placeholder text, is removed; affiliation
+% superscripts placed on the names. Text as submitted, including the missing
+% spaces in "resourcesagainst", "emotionalexperience" and "traveltimes".
+\documentclass{gamadays}
+
+\title{\textbf{Simulating Autistic Spatial Related Experience in Public Offices: A Psychoergonomic in Silico Experiments in GAMA Platform}}
+
+\author{J. Sabaj\up{1}, M. Szarejko\up{1}, M. Kamiński\up{1}\\[6pt]
+\up{1} Wrocław University of Science and Technology,\\Laboratory of Agent Modelling (LAM)}
+
+\date{jagoda.sabaj@pwr.edu.pl, maciej.szarejko@pwr.edu.pl, maciej.kaminski@pwr.edu.pl}
+
+\begin{document}
+
+\maketitle
+
+\begin{keywords}
+psychoergonomics, in silico experiment, virtual twin of the autism spectrum, experimental validation of universal design
+\end{keywords}
+
+\begin{abstract}
+\textbf{Research gap.} Despite growing interest in autism, its medical definitions keep shifting: from Kanner's (1943) narrow category of severe cases, through Asperger's disorder (DSM-IV; APA 1994), to a single spectrum (DSM-5, APA 2013; ICD-11, WHO 2019). Dedicated psychological support for adults remains scarce, while children are supported mainly in education rather than everyday life. Research on spatial needs is limited and averages them across the spectrum, as if autistic people were clones. Yet atypical sensory processing, mostly hypersensitivity (Dunn 1997; Pellicano and Burr 2012), shapes route choice, walking pace, crowd avoidance and responses to noise, light and colour (Mostafa 2014).
+
+\textbf{Problem and aims.} We narrow the problem to emotional, cognitive and behavioural determinants of movement in public office buildings. Rather than prescribing one autism-friendly design, we build an in silico decision-support tool: architects can test proposed adaptations (e.g. quiet zones, alternative routes, lighting) before construction for their effect on the sensory load, stress and wayfinding of autistic users, while checking that they do not become barriers for others. This dual check distinguishes universal design from approaches misclassified as such. The model is grounded in medical and psychological literature, expressed as agent rules within psychoergonomics, and also supports testing cognitive-behavioural hypotheses.
+
+\textbf{State of the art.} Accessibility is typically assessed on floor plans, and pedestrian models derived from the social force model (Helbing and Molnár 1995) treat agents as homogeneous clones. The BDI-based GAMA reconstruction of a nightclub fire evacuation (Valette et al. 2018) differentiates agents by psychological traits. Its psychology is one of many possible models, but it demonstrates that a psychological model and agent rules can be calibrated to empirical data.
+
+\textbf{Foundations and model.} Our foundations combine medical and psychological sources, the self-advocacy movement and detailed consultations with autistic people on the modelled phenomena. The core comprises a cognitive mechanism building a cognitive map from accumulating spatial experience (Tolman 1948) and an emotional mechanism subjectively validating the environment, primarily other people. Following Damasio (1994), behavioural rules are not fixed but moderated by current emotional states, themselves shaped by environmental and internal factors. Environmental triggers are termed behavioural activators rather than affordances (Gibson 1979). The same agent can represent typical and autistic profiles through variable values, and validation reads out each individual's subjective experience.
+
+\textbf{Working rules and outlook.} Four rules already operate in simulation:
+\begin{itemize}
+\setlength{\itemsep}{0pt}
+\item[(i)] A dynamically built graph of perceived space (layout recognition) with individually experienced obstacles.
+\item[(ii)] A "health points" variable, from sustained comfort to fight-or-flight, homeostatically balancing available resourcesagainst action costs (cf. Barrett 2017).
+\item[(iii)] Two-dynamics navigation: spatial cognition sets successive subgoals towards a desired destination, while emotionalexperience adjusts movement to anticipated sensory cost.
+\item[(iv)] Avoidance rules for crowds and visual stimuli, producing route rigidity, stops, direction changes and longer traveltimes.
+\end{itemize}
+Preliminary experiments in familiar local buildings show agent state dynamics qualitatively matching expected autistic accounts. Next steps include calibration on empirical data, expert validation, testing typical profiles for barriers and further sensory modalities.
+\end{abstract}
+
+\subsection*{References}
+{\small
+American Psychiatric Association (1994). \textit{Diagnostic and Statistical Manual of Mental Disorders} (4th ed.). Washington, DC: American Psychiatric Association.
+
+American Psychiatric Association (2013). \textit{Diagnostic and Statistical Manual of Mental Disorders} (5th ed.). Arlington, VA: American Psychiatric Publishing.
+
+Barrett, L. F. (2017). The theory of constructed emotion: an active inference account of interoception and categorization. \textit{Social Cognitive and Affective Neuroscience}, 12(1), 1--23.
+
+Damasio, A. R. (1994). \textit{Descartes' Error: Emotion, Reason, and the Human Brain}. New York: Putnam.
+
+Dunn, W. (1997). The impact of sensory processing abilities on the daily lives of young children and their families. \textit{Infants \& Young Children}, 9(4), 23--35.
+
+Gibson, J. J. (1979). \textit{The Ecological Approach to Visual Perception}. Boston: Houghton Mifflin.
+
+Helbing, D., Molnár, P. (1995). Social force model for pedestrian dynamics. \textit{Physical Review E}, 51(5), 4282--4286.
+
+Kanner, L. (1943). Autistic disturbances of affective contact. \textit{Nervous Child}, 2, 217--250.
+
+Mostafa, M. (2014). Architecture for autism: Autism ASPECTSS\texttrademark{} in school design. \textit{Archnet-IJAR: International Journal of Architectural Research}, 8(1), 143--158.
+
+Pellicano, E., Burr, D. (2012). When the world becomes 'too real': a Bayesian explanation of autistic perception. \textit{Trends in Cognitive Sciences}, 16(10), 504--510.
+
+Tolman, E. C. (1948). Cognitive maps in rats and men. \textit{Psychological Review}, 55(4), 189--208.
+
+Valette, M., Gaudou, B., Longin, D., Taillandier, P. (2018). Modeling a real-case situation of egress using BDI agents with emotions and social skills. In: \textit{PRIMA 2018: Principles and Practice of Multi-Agent Systems}, LNCS 11224. Cham: Springer.
+
+World Health Organization (2019). \textit{International Classification of Diseases, 11th Revision (ICD-11)}. Geneva: WHO.
+}
+
+\end{document}

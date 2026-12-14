@@ -1,0 +1,29 @@
+% Carles – TsunaWAVE (Sciencesconf 769765), re-typeset from the Sciencesconf copy.
+% Change: template font and 10pt body (was Calibri 12pt), Keywords as a heading,
+% emails moved below the affiliations. Broken ligatures of the PDF text
+% ("evacua<on", "pla=orm", "MayoCe") restored. Text as submitted.
+\documentclass{gamadays}
+
+\title{\textbf{TsunaWAVE: coupling uncertain landslide-generated tsunami scenarios with agent-based evacuation modelling through an interactive web platform. Application to Mamoudzou (Mayotte, France)}}
+
+\author{N. Carles\up{1}, K. Chapuis\up{2}, F. Leone\up{1}, M. Gherardi\up{1}\\[6pt]
+\up{1} Laboratoire de Géographie et d'Aménagement de Montpellier (LAGAM),\\Département de Géographie, Université de Montpellier Paul-Valéry,\\34199 Montpellier Cedex 5, France\\
+\up{2} UMR ESPACE-DEV, Institut de Recherche pour le Développement (IRD),\\Maison de la Télédétection, 500 rue Jean-François Breton, 34393 Montpellier Cedex 05, France}
+
+\date{noe.carles1@gmail.com, kevinchapuis@gmail.com}
+
+\begin{document}
+
+\maketitle
+
+\begin{keywords}
+Tsunami evacuation; Agent-based modelling; Early warning; Model coupling; Decision support; Web interface; Mayotte
+\end{keywords}
+
+\begin{abstract}
+Pedestrian tsunami evacuation depends on wave arrival time, warning dissemination, the spatial configuration of the exposed area and population response. These factors are studied by distinct disciplines and are rarely integrated within a single framework, which limits the use of evacuation models for local planning. We present TsunaWAVE (Web interface for Agent-based modelling and Visualisation of Evacuation), an open web interface that couples tsunami hazard scenarios with a GAMA agent-based model of pedestrian evacuation. Arrival times computed by a surrogate hazard model (Landslide-Tsurrogate v1.0) define the time available to evacuate, against which precomputed evacuation outputs are read. The agent-based model simulates warning dissemination, pre-evacuation delay and movement towards safe areas. The framework is applied to the Mamoudzou waterfront (Mayotte, France), exposed to landslide-generated tsunamis with lead times of 10 to 16 minutes, where 759 exposed individuals were counted in the field and from drone and video imagery. Across 90 scenarios (42 replicates each), warning reliability drives evacuation success, while imitation among neighbours partly compensates for a degraded warning when lead time is sufficient.
+
+Although designed as a planning-support tool for local authorities, TsunaWAVE is not specific to tsunami evacuation. The interface reads and compares GAMA outputs across scenario combinations, and may be extended to support any kind of simulation exploration protocol, for instance global sensitivity analysis or uncertainty analysis, with little adaptation of the current workflow and user interface. Even if the use of the proposed device supporting the valorisation of other models may be limited due to thematic related framing and dedicated script data processing, it may open a generic avenu especially for model spatial outcomes analysis and exploration. The next step toward such a generic proposal includes standardising the GAMA output format and documenting this chain.
+\end{abstract}
+
+\end{document}

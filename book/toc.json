@@ -1,286 +1,344 @@
 [
  {
+  "id": "763144",
   "page": 2,
   "title": "A Participatory Simulation Tool in Virtual Reality for Managing Stormwater Nature-Based Solutions",
   "authors": "Georgiou Luce et al."
  },
  {
+  "id": "769488",
   "page": 3,
   "title": "A Pedestrian Mobility Simulation Tool for Evaluating Transit Expansion and Densification in Freetown, Sierra Leone",
   "authors": "Pierre Georine et al."
  },
  {
+  "id": "769545",
   "page": 4,
   "title": "A livestock feed allocation model for agri-food scenarios at the territorial scale",
   "authors": "Boton Xavier et al."
  },
  {
-  "page": 5,
+  "id": "767015",
+  "page": 6,
   "title": "A model to quantify the effect of diversity within the herd on the resilience of dairy sheep farming systems in the face of climate change",
   "authors": "Le Goff Morgane et al."
  },
  {
-  "page": 6,
+  "id": "769643",
+  "page": 7,
   "title": "A reusable Gale-Shapley matching module for GAMA",
   "authors": "Carvajal Bastidas Hernan David et al."
  },
  {
-  "page": 8,
+  "id": "769855",
+  "page": 9,
   "title": "A server-client architecture for model coupling: the case of MAELIA and STICS",
   "authors": "Lesquoy Baptiste et al."
  },
  {
-  "page": 9,
+  "id": "772136",
+  "page": 11,
   "title": "Activity-Based Model in GAMA: Application to Hanoi's Mobility Transition",
   "authors": "Cueille Elisa et al."
  },
  {
-  "page": 11,
+  "id": "769901",
+  "page": 13,
   "title": "Agent-Based Modeling of Urban Flooding and Storm Drainage Performance Under Rainfall and Waste Conditions",
   "authors": "Pia Figueroa Samuel et al."
  },
  {
-  "page": 13,
+  "id": "769885",
+  "page": 15,
   "title": "Agent-Based Simulation of Insecurity Perception and Pedestrian Route Choice in Student Mobility in Central Guadalajara",
   "authors": "Quintana-Rodriguez Francisco et al."
  },
  {
-  "page": 16,
+  "id": "760375",
+  "page": 18,
   "title": "Agent-based modelling of traffic jam emergence at an urban roundabout in Kinshasa",
   "authors": "Kimbangi Menakuntima Rabbi et al."
  },
  {
-  "page": 18,
+  "id": "769898",
+  "page": 20,
   "title": "Amenities, Quality of Life, and Displacement: A Cellular Automaton and Agent-Based Model of Gentrification",
   "authors": "Contreras Jaime et al."
  },
  {
-  "page": 21,
+  "id": "769888",
+  "page": 23,
   "title": "An Agent-Based Model of Neighbourhood Security, Housing Prices and Displacement in GAMA",
   "authors": "Lomelin Juan Pablo et al."
  },
  {
-  "page": 23,
+  "id": "769569",
+  "page": 25,
   "title": "An Integrated GAMA Framework for Urban Mobility: From Mode Choice Decisions to Network Congestion Dynamics",
   "authors": "Palomo-Briones Gamaliel et al."
  },
  {
-  "page": 25,
+  "id": "769300",
+  "page": 27,
   "title": "An agent-based model of insecticide resistance in the brown planthopper: Comparing spray strategies in Mekong Delta rice",
   "authors": "Cabatingan Joanne Maryz et al."
  },
  {
-  "page": 27,
+  "id": "769710",
+  "page": 29,
   "title": "An agent-based model of public Junior High School choice: A case study in San Pablo City, Philippines",
   "authors": "Gaza John Cedric et al."
  },
  {
-  "page": 28,
+  "id": "766354",
+  "page": 30,
   "title": "BioChains; a model for bioprocesses, biomass fluxes and logistics to simulate bioeconomy scenarii",
   "authors": "Delattre Hadrien et al."
  },
  {
-  "page": 30,
+  "id": "766757",
+  "page": 32,
   "title": "BiodiVRestorer VU2: A GAMA-Driven Virtual Reality for Biodiversity Restoration, Toward School Curriculum Integration",
   "authors": "Chaiprom Usawadee et al."
  },
  {
-  "page": 32,
+  "id": "769635",
+  "page": 34,
   "title": "Comparative Analysis of Evacuation Scenarios using Agent-based Modelling: The 2020 Flood Event in Vietnam",
   "authors": "Huong Ngan Vu et al."
  },
  {
-  "page": 34,
+  "id": "765550",
+  "page": 36,
   "title": "Coupling GAMA with LLMs for Simulating Dialogues Among Agents: An Application to Farmers' Attitudes Toward Smart Water Meters",
   "authors": "Kong Haojia et al."
  },
  {
-  "page": 36,
+  "id": "776707",
+  "page": 38,
   "title": "Development of a Participatory Urban Design Environment Based on Stylized Representations of Urban Structure",
   "authors": "Tenma Ryota et al."
  },
  {
-  "page": 37,
+  "id": "758716",
+  "page": 39,
   "title": "Distributing GAMA Simulations on HPC Clusters with the Distribution Model",
   "authors": "Grosjean Lucas"
  },
  {
-  "page": 38,
+  "id": "766758",
+  "page": 40,
   "title": "Evaluating Green Streetscape Interventions with GAMA: Pedestrian, Vehicle, and Ecological Trade-offs in Gowanus",
   "authors": "Wang Zening et al."
  },
  {
-  "page": 40,
+  "id": "769633",
+  "page": 42,
   "title": "Exploring Future Giant-Clam Trade and Conservation Trajectories Using a CITES-Informed Agent-Based Model",
   "authors": "Arnejo Zenith et al."
  },
  {
-  "page": 41,
+  "id": "766239",
+  "page": 43,
   "title": "Exporting standalone GAMA simulation, from an IDE project to a simplified executable usage",
   "authors": "Ngongang Ruben Petteng et al."
  },
  {
-  "page": 42,
+  "id": "766824",
+  "page": 44,
   "title": "FastBathtub - a fast, interactive, reduced-complexity flood-inundation agent-based model implemented in GAMA",
   "authors": "Nguyen Thanh Do et al."
  },
  {
-  "page": 43,
+  "id": "769697",
+  "page": 45,
   "title": "From Iterated Prisoner's Dilemma to Design Standards: Which Laws of Cooperation Hold When Combined?",
   "authors": "Szymon Dziedzic et al."
  },
  {
-  "page": 44,
+  "id": "772398",
+  "page": 46,
   "title": "From Relief Camp to Slum or City: in silico testing of how socio-spatial moderators steer migrant co-adaptation between criminalisation and self-revitalisation",
   "authors": "Robert Czajka et al."
  },
  {
-  "page": 46,
+  "id": "769148",
+  "page": 47,
   "title": "From Simulation to Situated Experience: Coupling GAMA and Unity for Immersive Tsunami Risk Awareness in Mayotte",
   "authors": "Chapuis Kevin et al."
  },
  {
-  "page": 47,
+  "id": "772894",
+  "page": 48,
   "title": "From Urban Design to Population Health: Agent-Based Modelling as a Translational Medicine Tool",
   "authors": "Dmochowski Tymon et al."
  },
  {
-  "page": 48,
+  "id": "775244",
+  "page": 49,
   "title": "GAMAX: Compiling GAML Models to JAX for Faster Simulations",
   "authors": "Soulé Julien"
  },
  {
-  "page": 50,
+  "id": "769917",
+  "page": 51,
   "title": "Hoarding or Solidarity? An Agent-Based Simulation for the Self-Regulation of Shared Water Resources",
   "authors": "Gomez Gonzalez Elliot et al."
  },
  {
-  "page": 53,
+  "id": "769170",
+  "page": 54,
   "title": "Hybridization of conceptual modeling and agent-based simulation in a context of climate change-related crisis management",
   "authors": "Renard Mathieu et al."
  },
  {
-  "page": 54,
+  "id": "769861",
+  "page": 55,
   "title": "Learning in and with GAMA: bridging agent-based modelling and machine learning",
   "authors": "Lesquoy Baptiste et al."
  },
  {
-  "page": 55,
+  "id": "769508",
+  "page": 57,
   "title": "MIMIcking the COmplexity of agent-based models: the MIMICO Project",
   "authors": "Verstaevel Nicolas et al."
  },
  {
-  "page": 57,
+  "id": "765319",
+  "page": 59,
   "title": "Modelling insect interactions in rice crops on the GAMA platform as a basis for educational VR games",
   "authors": "Seth Rattanak"
  },
  {
-  "page": 59,
+  "id": "769434",
+  "page": 61,
   "title": "Moov'Hanoi: Design of a web-based architecture for operationalizing GAMA mobility simulations",
   "authors": "Dang Thai Son et al."
  },
  {
-  "page": 61,
+  "id": "765298",
+  "page": 63,
   "title": "Next-Generation Infrastructure for GAMA: IDE Extensions, Containerization, and Mobile Integration",
   "authors": "Huynh Quang Nghi"
  },
  {
-  "page": 62,
-  "title": "Of interactive simulations and bureaucrats – participatory reserach navigating hydraulic uncertainties",
+  "id": "769924",
+  "page": 64,
+  "title": "PHU CU 2050: an attempt at unveiling hydraulic uncertainties using an interactive simulation",
   "authors": "Biré Léo et al."
  },
  {
-  "page": 63,
+  "id": "769658",
+  "page": 66,
   "title": "Plugging Language Models into GAMA Mobility Simulations: Generative Mode Choice Against a Real Household Travel Survey",
   "authors": "Bru Yves et al."
  },
  {
-  "page": 65,
+  "id": "773040",
+  "page": 68,
   "title": "Prognostic CPTED: in silico testing of how neighborhood form steers adolescent socialization between cooperation and criminalization",
   "authors": "Tokarska-Gołębiewska Ewa et al."
  },
  {
-  "page": 66,
+  "id": "766128",
+  "page": 69,
   "title": "Project SIMPLE: Simplifying the integration of GAMA with Unity 3D",
   "authors": "Barbe Florian et al."
  },
  {
-  "page": 67,
+  "id": "764006",
+  "page": 70,
   "title": "Proof-of-concept BDI modeling of green corridors for wildlife protection",
   "authors": "Proverbio Daniele"
  },
  {
-  "page": 68,
+  "id": "773025",
+  "page": 71,
   "title": "Psychoergonomics as Environmental Behavioural Medicine: A Translational Path Built on In Silico Experiments in GAMA for Adolescent Digital Addiction Prevention",
   "authors": "Hryniewicz Joanna et al."
  },
  {
-  "page": 69,
+  "id": "767597",
+  "page": 72,
   "title": "Quantifying Building-Related Climate Impacts in Hamburg through a Digital Twin",
   "authors": "Sok Chanattan et al."
  },
  {
-  "page": 70,
+  "id": "769275",
+  "page": 73,
   "title": "SBDI Architecture: Enabling Spatial Reasoning in Cognitive Agents for Traffic Simulations",
   "authors": "Kakeu Tuekam Severin Vianey et al."
  },
  {
-  "page": 72,
+  "id": "764978",
+  "page": 75,
   "title": "STARFARM: An Agent-Based Model for Exploring Agroecological Transitions in the Vietnamese Mekong Delta",
   "authors": "Taillandier Patrick et al."
  },
  {
-  "page": 74,
+  "id": "767475",
+  "page": 77,
   "title": "Sensitivity Analysis in Hierarchical and Mixed Parameter Space. Application to Decision Rules of the MAELIA model",
   "authors": "Pianet Benjamin et al."
  },
  {
-  "page": 76,
+  "id": "771973",
+  "page": 79,
   "title": "Simulating Autistic Spatial Related Experience in Public Offices: A Psychoergonomic in Silico Experiments in GAMA Platform",
   "authors": "Sabaj Jagoda et al."
  },
  {
-  "page": 78,
+  "id": "769421",
+  "page": 81,
   "title": "Simulating Commuter Mobility in the Gipuzkoa Region: An Agent-Based Approach using GAMA",
   "authors": "Vaulot Pierre et al."
  },
  {
-  "page": 79,
+  "id": null,
+  "page": 82,
   "title": "Simulating Habit Formation in Urban Green Infrastructures: A Spatial Anchor Mechanism in the Strolling Activity Simulator (SAS)",
-  "authors": "Mikołaj Szurlej"
+  "authors": "Mikołaj Szurlej",
+  "key": "szurlej"
  },
  {
-  "page": 81,
+  "id": "769659",
+  "page": 84,
   "title": "Simulating Online Debates",
   "authors": "Stolte Gregor et al."
  },
  {
-  "page": 82,
+  "id": "764830",
+  "page": 85,
   "title": "TANGO: An open-source framework to visualize GAMA simulations through tangible robots",
   "authors": "Brugière Arthur et al."
  },
  {
-  "page": 83,
+  "id": "769765",
+  "page": 86,
   "title": "TsunaWAVE : coupling uncertain landslide-generated tsunami scenarios with agent-based evacuation modelling through an interactive web platform. Application to Mamoudzou (Mayotte, France)",
   "authors": "Carles Noé et al."
  },
  {
-  "page": 84,
+  "id": "769902",
+  "page": 87,
   "title": "Urban Mobility Improvement Methods and Their Acceptance: An Agent-Based Model of Commuter Mode Choice",
   "authors": "Castillo Kenneth et al."
  },
  {
-  "page": 87,
+  "id": "768531",
+  "page": 90,
   "title": "Using Agent-Based modelling to design urban food environments surrounding schools for adolescents. A case study on Strandeiland, Amsterdam",
   "authors": "Biegel Jelle"
  },
  {
-  "page": 89,
+  "id": "769672",
+  "page": 92,
   "title": "Using MAELIA platform for participatory climate adaptation of agricultural territories: an integrated assessment and multi-agent modelling approach",
   "authors": "Seghouani Mounir et al."
  },
  {
-  "page": 90,
+  "id": "776710",
+  "page": 93,
   "title": "What if Networks Could Reason? Agent Guidance by Decision Models at Spatial Nodes",
   "authors": "Ariel Noyman"
  }

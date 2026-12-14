@@ -17,4 +17,10 @@ book/cover.pdf
 book/toc.pdf
 book/toc-entries.tex
 book/abstracts.pdf
-book/originals/
+book/originals/*
+!book/originals/SOURCES.md
+book/__pycache__/
+book/reformatted/*/*.aux
+book/reformatted/*/*.log
+book/reformatted/*/*.out
+book/reformatted/*/abstract.pdf
