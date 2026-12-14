@@ -24,3 +24,7 @@ book/reformatted/*/*.aux
 book/reformatted/*/*.log
 book/reformatted/*/*.out
 book/reformatted/*/abstract.pdf
+book/hal/pdf/
+book/hal/packages/
+book/hal/responses/
+book/hal/__pycache__/

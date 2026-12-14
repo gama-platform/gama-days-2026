@@ -1,6 +1,7 @@
 # Plan: fix off-template abstracts, rebuild the book, deposit each abstract on HAL
 
-Status (2026-12-14): **steps A and B done.** Next: step C (HAL).
+Status (2026-12-14): **steps A and B done** (commit de4313d). Next: step C
+(HAL), planned below.
 
 Step B results (2026-12-14):
 - Re-typeset with the template (`reformatted/<id>/abstract.tex`, compiled with
@@ -187,36 +188,85 @@ Steps (all in `book/`):
   2. otherwise extracted from each PDF's header and Keywords / Abstract
      sections, then reviewed by hand.
 
-### C2. Deposit: `deposit_hal.py` (HAL SWORD API)
-- One deposit per abstract: a zip of `meta.xml` (HAL TEI) and the PDF, POSTed
-  to the SWORD endpoint with HTTP basic auth (a HAL account with deposit
-  rights). Endpoints, headers and the TEI model for the COMM type: verify
-  against https://api.archives-ouvertes.fr/docs/sword and the CCSD GitHub
-  examples before coding.
-- HAL type: COMM (conference communication), no proceedings. Conference
-  metadata:
-  - title "GAMA Days 2026";
-  - dates 2026-11-23 to 2026-11-25;
-  - online event, organiser IRD / UMMISCO;
-  - audience international;
-  - URL https://gama-platform.org/gama-days-2026.
-- Licence: CC BY unless decided otherwise.
-- Affiliations: match each to a HAL structure (AuréHAL) through the
-  referential API (`api.archives-ouvertes.fr/ref/structure`). Write the
-  matches to a review table before depositing. This is the slow, manual part.
-- Run on HAL's preprod/test instance first (if available), then for real.
+### C2. Check before depositing: `check_hal.py`
+- **Account:** the SWORD docs only ask for "a valid depositor account"; no
+  special right is named. Confirm with one production request carrying
+  `X-test: 1` (dry run: authenticated and validated, nothing stored).
+  Credentials come from environment variables `HAL_LOGIN` / `HAL_PASSWORD`,
+  never from a file in the repo.
+- **Duplicates:** search the HAL API
+  (`api.archives-ouvertes.fr/search/?q=title_t:"…"`) for each title. Authors
+  may already have deposited their abstract; skip those and list them.
+  SWORD also refuses a duplicate title by default (`ForceDoublonByTitle: 0`).
+- **Affiliations:** match each affiliation to a HAL structure (AuréHAL,
+  `api.archives-ouvertes.fr/ref/structure/?q=…`), preferably through its ROR
+  id. Write `hal/structures.csv` (affiliation text → structure id or "new")
+  for a manual review. This is the slow part.
+- **Done 2026-12-14:** account OK (HTTP 200 on the SWORD service document).
+  5 abstracts already on HAL (`hal/duplicates.csv`): 766239, 769658, 766128,
+  767475, 764830, left out of the batch. Affiliations decided in
+  `hal/structures_chosen.csv`: 89 lines linked to existing HAL structures
+  (`docids`, space-separated when a line names two units), 24 lines → 18 new
+  structures (`new_name`, attached to `new_parent` when that is in HAL).
+- **C1 and dry run done 2026-12-14:** `export_abstracts.py` → `hal/pdf/<key>.pdf`;
+  `deposit_hal.py --test` accepted every depositable abstract. Duplicate search
+  redone with all title words: 7 already on HAL (adds 772136 hal-05808188,
+  769924 hal-05866774). 768531 (Biegel) refused: HAL needs at least one
+  affiliated author; on hold until his affiliation is known. New structures
+  without a parent must be type "institution".
+- **Deposited 2026-12-14:** 49 abstracts, hal-05907630 (763144, first, checked
+  by hand) to hal-05907683, listed in `hal/deposits.csv`; awaiting HAL
+  moderation. Left: 768531 (Biegel, affiliation to confirm), collection
+  GAMADAYS2026 (email to hal.support@ccsd.cnrs.fr).
+
+### C3. Deposit: `deposit_hal.py` (HAL SWORD API)
+Facts from https://api.archives-ouvertes.fr/docs/sword and its COMM example
+(`/documents/comm.xml`), read 2026-12-14:
+- POST to `https://api.archives-ouvertes.fr/sword/hal`. Test instance:
+  `https://api-preprod.archives-ouvertes.fr/sword/hal` (probably needs its own
+  account), or `X-test: 1` on production.
+- HTTP Basic auth. Headers:
+  - `Packaging: http://purl.org/net/sword-types/AOfr`;
+  - `Content-Type: application/zip`;
+  - `Content-Disposition: attachment; filename=meta.xml`.
+- The zip holds `meta.xml` (HAL TEI) and the PDF. The TEI refers to the file
+  with `<ref type="file" target="<id>.pdf" subtype="author" n="1"/>`.
+- Answer: `201 Created`, an Atom entry with the HAL id (`hal-0…`), URL and
+  version. Status: `GET …/sword/<halid>v<version>` (accept / verify / update…).
+  Replace: `PUT …/sword/<halid>`. Delete: only before acceptance.
+- TEI per abstract:
+  - title, authors with affiliations (`#struct-n` → `listOrg`, ROR /
+    structure ids), keywords, abstract, language `en`;
+  - `halTypology` COMM;
+  - `halDomain`: default `info.info-ma` (multi-agent systems); to confirm,
+    some abstracts may also fit `info.info-mo` or a thematic domain;
+  - notes: audience international, peer reviewed by the programme committee,
+    no proceedings, not invited, not popular;
+  - meeting: "GAMA Days 2026", start 2026-11-23, end 2026-11-25, online,
+    country FR (organiser IRD / UMMISCO).
+- Licence: CC BY. The licence field isn't in the SWORD docs: take it from
+  the full schema (`hal.archives-ouvertes.fr/documents/aofr.xsd`).
+- Order of runs:
+  1. `X-test: 1` dry run on all 57;
+  2. 1–2 real deposits, checked on HAL;
+  3. the rest.
   Log each result (HAL id or error) to `hal/deposits.csv`, so a rerun skips
   what's already deposited.
-- Optional:
-  - ask CCSD for a "GAMADAYS2026" collection that groups the records;
-  - deposit the whole book as one proceedings item.
+- Depositor and owners: the account running the script is the depositor of
+  all 57. `On-Behalf-Of` (login / idHAL / ORCID) can name authors' accounts,
+  but their HAL logins are mostly unknown. Authors can ask for ownership
+  sharing afterwards.
 
-### C3. Open points
-- A HAL account with deposit rights. The API depositor becomes the depositor
-  of record for all 55 deposits.
-- The CfP statement is the basis for depositing on the authors' behalf. HAL
-  may still ask for the authors' agreement: keep the CfP text at hand.
-- Abstracts with figures: check whether the figures can be republished under
-  the chosen licence.
+### C4. Open points
+- Ask CCSD (hal.support@ccsd.cnrs.fr) for a "GAMADAYS2026" collection
+  grouping the deposits. The SWORD docs show no collection parameter; a
+  collection usually gathers records by a rule (e.g. conference title).
+- The CfP statement ("All accepted abstracts will be published on the HAL
+  open archive") is the basis for depositing on the authors' behalf. HAL
+  moderation may still ask for the authors' agreement.
+- Figures in abstracts: assumed publishable under the authors' own deposit
+  terms (CC BY).
+- Optional: deposit the whole book as one proceedings item, in addition to
+  the abstracts.
 - Not chosen: Sciencesconf's built-in "Export of papers to HAL". Its docs say
   only full texts are exported, not abstracts.

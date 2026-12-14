@@ -1,0 +1,495 @@
+# Authors and affiliations per abstract, reviewed by hand from metadata.draft.json.
+#
+#   == <key>                      Sciencesconf id (or toc.json "key")
+#   @<n> <affiliation>            as printed in the abstract
+#   <forename> / <surname> | <affiliation numbers> | <email or empty>
+#   ! <note>                      something to check before depositing
+#
+# Forenames: initials are expanded only when the full forename appears in the
+# submitter's Sciencesconf entry (toc.json), in another abstract of the book,
+# or in the author's first.last email. Otherwise they stay as printed.
+
+== 763144
+@1 INRAE, Aix Marseille Univ, RECOVER, Aix-en-Provence, France
+@2 INRAE, Toulouse Univ, MIAT, Toulouse, France
+@3 INSA Lyon, DEEP, UR7429, 69621 Villeurbanne, France
+Luce / Georgiou | 1 | luce.georgiou@gmail.com
+Franck / Taillandier | 1 | franck.taillandier@inrae.fr
+Patrick / Taillandier | 2 | patrick.taillandier@inrae.fr
+Emma / Girot | 1,3 | emma.girot@insa-lyon.fr
+Corinne / Curt | 1 | corinne.curt@inrae.fr
+
+== 769488
+@1 Columbia Climate School, Columbia University, New York, USA
+@2 City Science, MIT Media Lab, Massachusetts Institute of Technology, Massachusetts, USA
+@3 Norman Foster Institute, Madrid, Spain
+@4 UMI 209 UMMISCO, IRD, Sorbonne Université, France
+@5 Universitat Ramon Llull, La Salle, Barcelona, Spain
+Georine / Pierre | 1,2,3 | gyp2108@columbia.edu
+Arnaud / Grignard | 4,2 |
+P. / Atchade-Adelomou | 5,2 |
+I. / Martín Luque | 3 |
+G. / Simons | 3 |
+O. / Poston | 3 |
+D. / Liang Xu | 3 |
+! Grignard's email is printed "arnaud.grignard@iord.fr" (typo for ird.fr?): left out.
+
+== 769545
+@1 INRAE, UMR ISPA
+@2 CIRAD, UPR Recyclage et Risque, F-34398 Montpellier, France
+@3 IRD, ACROSS
+@4 Université Toulouse Capitole, IRIT
+@5 INRAE, LAE
+Xavier / Boton | 1 | xavier.boton@inrae.fr
+Hernan David / Carvajal Bastidas | 2 |
+Baptiste / Lesquoy | 3,4 |
+P. / Barbieri | 1 |
+O. / Thérond | 5 |
+
+== 767015
+@1 INRAE, UMR SELMET, 34000, Montpellier, France
+@2 INRAE, UMR MoSAR, 91120, Palaiseau, France
+@3 INRAE, UMR PEGASE, 35590, Saint Gilles, France
+Morgane / Le Goff | 1,2 | morgane.le-goff@inrae.fr
+F. / Stark | 1 |
+M.-O. / Nozières-Petit | 1 |
+N. C. / Friggens | 3 |
+L. / Puillet | 2 |
+Amandine / Lurette | 1 | amandine.lurette@inrae.fr
+
+== 769643
+@1 CIRAD, UPR Recyclage et Risque, Université de Montpellier, F-34398 Montpellier, France
+@2 UMR Laboratoire Agronomie Environnement, Université de Lorraine, INRAE, 68000 Colmar, France
+Hernan David / Carvajal Bastidas | 1 | hernan.carvajal@cirad.fr
+Jean-Christophe / Soulie | 1 |
+O. / Therond | 2 |
+! Affiliation 1 is printed twice in two wordings ("CIRAD, UPR Recyclage et Risque, F-34398. Montpellier" and "Recyclage et Risque, CIRAD, Université de Montpellier"): merged.
+
+== 769855
+@1 ACROSS, IRD, Thuyloi University, Hanoi, Vietnam
+@2 IRIT, Université Toulouse Capitole, Toulouse, France
+@3 LAE Colmar, INRAE
+Baptiste / Lesquoy | 1,2 | baptiste.lesquoy@ut-capitole.fr
+O. / Therond | 3 |
+M. / Seghouani | 3 |
+J. / Villerd | 3 |
+
+== 772136
+@1 Université Toulouse Capitole, IRIT, Toulouse, France
+@2 UMI 209 UMMISCO, IRD/Sorbonne University, Bondy, France
+@3 LMI ACROSS, IRD/Thuyloi University, Hanoi, Vietnam
+@4 IXXI, ENS Lyon, Lyon, France
+Elisa / Cueille | 1 | elisa.cueille@ut-capitole.fr
+Thai Son / Dang | 3 |
+Luong Phi / Doan Minh | 3 |
+Anissa / El Idrissi-Feissel | 3 |
+Benoit / Gaudou | 1 |
+Tri / Nguyen-Huu | 2,3,4 |
+Manon / Prédhumeau | 1 |
+Nicolas / Verstaevel | 1 |
+Alexis / Drogoul | 2,3 |
+Arnaud / Grignard | 2,3,4 |
+! "Luong Phi Doan Minh": which part is the family name? Split as printed (forename Luong Phi).
+
+== 769901
+@1 ITESO, Instituto Tecnológico y de Estudios Superiores de Occidente
+@2 Laboratorio de Ciencia de la Ciudad, Centro Universitario de Tlajomulco, Universidad de Guadalajara, México
+Oscar Raúl / Luna de la Mora | 1 | oscar.luna@iteso.mx
+Carlos Eduardo / Chihenseck Blanco | 1 | carlos.chihenseck@iteso.mx
+Alejandro / Ramírez Revuelta | 1 | alejandro.ramirezr@iteso.mx
+Samuel / Pía Figueroa | 1 | samuel.pia@iteso.mx
+Gamaliel Abisay / Palomo-Briones | 1,2 | gamaliel.palomo@academicos.udg.mx
+
+== 769885
+@1 Centro Universitario de Tonalá, Universidad de Guadalajara, Mexico
+@2 Laboratorio de Ciencia de la Ciudad, Centro Universitario de Tlajomulco, Universidad de Guadalajara, Mexico
+@3 Instituto Tecnológico y de Estudios Superiores de Monterrey, Campus Guadalajara, México
+Francisco J. / Quintana-Rodríguez | 1 | francisco.quintana@alumnos.udg.mx
+J. U. / Aguayo-Castañeda | 1 | job.aguayo@alumnos.udg.mx
+Y. A. / Jiménez-Aguas | 1 | yoav.jimenez@alumnos.udg.mx
+Tania C. / Rodriguez-Flores | 2,3 | tania.rodriguezf@tec.mx
+Gamaliel A. / Palomo-Briones | 1,2 | gamaliel.palomo@academicos.udg.mx
+
+== 760375
+@1 International School, Vietnam National University (IS-VNU), Hanoï, Vietnam
+Rabbi / Kimbangi Menakuntima | 1 | rabbiskentkimbangi@gmail.com
+Wenchel / Ridoré | 1 | rwenchella@gmail.com
+Herman / Kandolo Herman | 1 | hermankandolo2022@gmail.com
+Heritier / Mawandu Hamba | 1 | heritiermawandu@yahoo.fr
+
+== 769898
+@1 ITESO, Universidad Jesuita de Guadalajara
+@2 Laboratorio de Ciencia de la Ciudad, Centro Universitario de Tlajomulco, Universidad de Guadalajara, México
+E. D. / Guzmán Seda | 1 | daniel.guzman@iteso.mx
+C. A. / Solorio Del Toro | 1 | carlos.solorio@iteso.mx
+N. / González Pérez | 1 | nicolas.gonzalez@iteso.mx
+Jaime / Contreras Barragán | 1 | jaime.contreras@iteso.mx
+Gamaliel A. / Palomo-Briones | 1,2 | gamaliel.palomo@academicos.udg.mx
+
+== 769888
+@1 Instituto Tecnológico y de Estudios Superiores de Occidente, Guadalajara, Mexico
+@2 Laboratorio de Ciencia de la Ciudad, Centro Universitario de Tlajomulco, Universidad de Guadalajara, México
+S. I. / Santana Jiménez | 1 |
+S. I. / López Contreras | 1 |
+J. M. / Rodríguez Vazquez | 1 |
+Juan Pablo / Lomelín Uriarte | 1 |
+Gamaliel A. / Palomo-Briones | 1,2 | gamaliel.palomo@academicos.udg.mx
+
+== 769569
+@1 Laboratorio de Ciencia de la Ciudad, Centro Universitario de Tlajomulco, Universidad de Guadalajara, México
+@2 MIT Media Lab, Cambridge, MA, USA
+@3 UMI 209 UMMISCO, IRD, France
+@4 Centro Universitario de Tonalá, Universidad de Guadalajara, Mexico
+@5 Centro Universitario de Arte Arquitectura y Diseño, Universidad de Guadalajara, México
+Gamaliel A. / Palomo-Briones | 1 | gamaliel.palomo@academicos.udg.mx
+F. / Rivera-Miranda | 1,4 |
+C. / Briseño-Chávez | 1,4 |
+Arnaud / Grignard | 2,3 |
+A. / Jiménez-Govea | 5 |
+M. E. / Gamboa-González | 1,5 |
+
+== 769300
+@1 IJL ACROSS, IRD, Hanoi, Vietnam
+@2 UMI UMMISCO, IRD, Sorbonne Université, Paris, France
+@3 UR MIAT, Toulouse University, INRAE, Auzeville-Tolosane, France
+@4 IXXI, ENS Lyon, Lyon, France
+Joanne Maryz / Cabatingan | 1 | jpcabatingan@up.edu.ph
+Arthur / Brugière | 1,2 |
+Patrick / Taillandier | 3 |
+Tri / Nguyen-Huu | 1,2,4 |
+Alexis / Drogoul | 1,2 |
+
+== 769710
+@1 University of the Philippines Rural High School, University of the Philippines Los Baños, Philippines
+@2 Institute of Computer Science, University of the Philippines Los Baños, Philippines
+John Cedric / Gaza | 1 | jcgaza@up.edu.ph
+Zenith / Arnejo | 2 | zoarnejo@up.edu.ph
+J. / Samaniego | 2 | jmsamaniego2@up.edu.ph
+
+== 766354
+@1 Université de Lorraine, INRAE, LAE, F-68000 Colmar, France
+@2 CIRAD, Recyclages et Risques, F-34000 Montpellier, France
+Hadrien / Delattre | 1 | hadrien.delattre@inrae.fr
+Hernan David / Carvajal Bastidas | 2 |
+Jean-Christophe / Soulie | 2 |
+J. / Villerd | 1 |
+O. / Therond | 1 |
+
+== 766757
+@1 National Center for Genetic Engineering and Biotechnology - National Science and Technology Development Agency, BIOTEC - NSTDA
+@2 National Electronics and Computer Technology Center - National Science and Technology Development Agency, NECTEC - NSTDA
+Usawadee / Chaiprom | 1 | usawadee.cha@biotec.or.th
+Tassathorn / P. | 1 |
+Varunyu / F. | 2 |
+Panprapa / C. | 1 |
+Panyavut / A. | 1 | panyavut.aum@biotec.or.th
+! Names printed as "C. Usawadee": family-name initial + given name. Only Chaiprom (submitter) has a known family name; the other four family names are needed (Sciencesconf).
+
+== 769635
+@1 Thuyloi University, Department of Science, Technology and International Cooperation
+@2 Hanoi University of Science and Technology
+@3 French National Research Institute for Sustainable Development (IRD), ACROSS laboratory
+@4 VinUniversity, Center of Environmental Intelligence
+Huong Ngan / Vu | 1 | ngan.vh@tlu.edu.vn
+N.H. / Truong | 2 |
+Arnaud / Grignard | 3 |
+N.N. / Doanh | 4 |
+D.N. / Quang | 1 |
+! Names printed Vietnamese-style as "V.H. Ngan" (family + middle initials, given name). First author resolved from the email (Vu Huong Ngan; Sciencesconf has "Huong Ngan Vu"). Truong, Doanh, Quang: family names unknown, entered as printed (Sciencesconf).
+
+== 765550
+@1 Univ Toulouse, INRAE, MIAT, Castanet-Tolosan, France
+Haojia / Kong | 1 | haojia.kong@inrae.fr
+Stéphane / Couture | 1 | stephane.couture@inrae.fr
+Patrick / Taillandier | 1 | patrick.taillandier@inrae.fr
+
+== 776707
+@1 Graduate School of Information Science and Engineering, Ritsumeikan University, Japan
+@2 College of Information Science and Engineering, Ritsumeikan University, Japan
+Ryota / Temma | 1 | is0624se@ed.ritsumei.ac.jp
+H. / Hattori | 2 | hatto@fc.ritsumei.ac.jp
+! "Schoool" typo in affiliation 1 corrected.
+
+== 758716
+@1 INRAE, LAE, F-68000 Colmar, France
+@2 UMI UMMISCO, IRD, Sorbonne University, Bondy, France
+@3 IJL ACROSS, IRD, University of Thuyloi, Hanoi, Vietnam
+@4 Université Marie et Louis Pasteur, CNRS, institut FEMTO-ST, F-25000 Besançon, France
+@5 Can Tho University, Can Tho, Vietnam
+Lucas / Grosjean | 1 | lucas.grosjean@inrae.fr
+Alexis / Drogoul | 2,3 |
+Bénédicte / Herrmann | 4 |
+Quang Nghi / Huynh | 5 |
+Christophe / Lang | 4 |
+Nicolas / Marilleau | 2,4 |
+Laurent / Philippe | 4 |
+
+== 766758
+@1 Cornell Tech, Urban Tech Hub
+@2 University of Wisconsin-Madison
+@3 MIT, Media Lab
+Zening / Wang | 1,2 | zw749@cornell.edu
+Helena / Yin | 1 | yy2294@cornell.edu
+Ariel / Noyman | 1,3 | an639@cornell.edu
+
+== 769633
+@1 Institute of Computer Science, University of the Philippines Los Baños, Philippines
+@2 Law (LAW) Group and Environmental Economics and Natural Resources (ENR) Group, Wageningen University & Research, Netherlands
+@3 School of Environmental Science and Management (SESAM), University of the Philippines Los Baños, Philippines
+Zenith / Arnejo | 1 | zoarnejo@up.edu.ph
+C.P. / Osorio | 2,3 | ctosorio@up.edu.ph
+
+== 766239
+@1 IJL ACROSS, IRD, Vietnam
+@2 UMI UMMISCO, IRD, France
+@3 IRIT, Université Toulouse 1 Capitole, France
+Ruben Petteng / Ngongang | 1 | ruben.petteng@gmail.com
+Baptiste / Lesquoy | 1,3 |
+Arthur / Brugière | 1,2 |
+
+== 766824
+@1 UMI 209 UMMISCO, IRD, Sorbonne Université
+@2 LMI ACROSS, Thuyloi University, Hanoi
+Thanh-Do / Nguyen | 1,2 | thanhdonguyen01@gmail.com
+Minh Quang / Ngo | 1,2 |
+Alexis / Drogoul | 1,2 |
+
+== 769697
+@1 Wrocław University of Science and Technology, Faculty of Architecture
+Szymon / Dziedzic | 1 | szymon.dziedzic@pwr.edu.pl
+Maciej / Szarejko | 1 | maciej.szarejko@pwr.edu.pl
+
+== 772398
+@1 Wrocław University of Science and Technology, Laboratory of Agent Modelling (LAM)
+Robert / Czajka | 1 | robert.czajka@pwr.edu.pl
+Maciej / Szarejko | 1 | maciej.szarejko@pwr.edu.pl
+! Printed with two identical affiliations (1 and 2): merged.
+
+== 769148
+@1 University of Montpellier Paul Valéry, LAGAM
+@2 Institute of Research for the Development, UMR 228 EspaceDev
+M. / Corrigou | 1,2 |
+Kevin / Chapuis | 2 | kevin.chapuis@ird.fr
+Noé / Carles | 1 |
+M. / Gherardi | 1 |
+F. / Leone | 1 |
+! "Montpllier" typo in affiliation 1 corrected.
+
+== 772894
+@1 Wrocław University of Science and Technology, Laboratory of Agent Modelling (LAM)
+Tymon / Dmochowski | 1 | tymon.dmochowski@pwr.edu.pl
+Maciej / Szarejko | 1 | maciej.szarejko@pwr.edu.pl
+! Printed with two identical affiliations (1 and 2): merged.
+
+== 775244
+@1 Université Toulouse Capitole, IRIT, 31000 Toulouse, France
+Julien / Soulé | 1 | julien.soule@irit.fr
+
+== 769917
+@1 Centro Universitario de Tonalá, Universidad de Guadalajara, México
+@2 Instituto Tecnológico y de Estudios Superiores de Monterrey, Campus Guadalajara, México
+@3 Laboratorio de Ciencia de la Ciudad, Universidad de Guadalajara, México
+Cecilia / Gutiérrez-Torreseptien | 1 | ana.gutierrez4193@alumnos.udg.mx
+Elliot / Gomez-González | 1 | elliot.gomez9591@alumnos.udg.mx
+Alberto / González-Ochoa | 1 | jose.gonzalez4540@alumnos.udg.mx
+Pablo / Serrano-Torres | 1 | juan.serrano9982@alumnos.udg.mx
+Tania / Rodriguez-Flores | 2,3 | tania.rodriguef@tec.mx
+Gamaliel / Palomo-Briones | 3 | gamaliel.palomo@academicos.udg.mx
+! Emails matched by printed order ({ana.gutierrez4193, elliot.gomez9591, jose.gonzalez4540, juan.serrano9982}); first names differ (Cecilia/ana, Alberto/jose, Pablo/juan). Tania's email here is "rodriguef", "rodriguezf" in 769885.
+
+== 769170
+@1 CGI - IMT Mines Albi, France
+@2 ESPACE-DEV, Univ Montpellier, IRD, Univ Antilles, Univ Guyane, Univ Réunion, Montpellier, France
+Mathieu / Renard | 1 | mathieu.renard@mines-albi.fr
+Kevin / Chapuis | 2 | kevin.chapuis@ird.fr
+Audrey / Fertier | 1 | audrey.fertier@mines-albi.fr
+Anne-Marie / Delanoë | 1 | anne-marie.barthe@mines-albi.fr
+
+== 769861
+@1 LMI ACROSS, IRD, Thuyloi University, Hanoi, Vietnam
+@2 IRIT, Université Toulouse Capitole, Toulouse, France
+@3 UR MIAT, INRAE, Univ. Toulouse, Auzeville-Tolosane, France
+@4 UMR LEM, CNRS, IESEG School of Management, Univ. Lille, France
+Baptiste / Lesquoy | 1,2 | baptiste.lesquoy@ut-capitole.fr
+F. / Savarit | 4 |
+K. / Trouillet | 1 |
+Patrick / Taillandier | 3 |
+
+== 769508
+@1 IRIT, Université Toulouse Capitole, Toulouse, France
+@2 UMMISCO, IRD, Sorbonne Université, Paris, France
+Paul / Saves | 1,2 |
+Benoit / Gaudou | 1 |
+Nicolas / Verstaevel | 1 | nicolas.verstaevel@ut-capitole.fr
+
+== 765319
+@1 Cambodia Academy of Digital Technology, Phnom Penh, Cambodia
+@2 UMI 209 UMMISCO, ACROSS Lab, Thuyloi University/IRD, Hanoi, Vietnam
+@3 CIRAD, UPR AIDA, Institute of Technology of Cambodia, Phnom Penh, Cambodia
+@4 CIRAD, UPR AIDA, Royal University of Agriculture, Phnom Penh, Cambodia
+Rattanak / Seth | 1,2 | sethrattanak@gmail.com
+Lucile / Delatouche | 4 |
+Mathilde / Sester | 3 |
+Alexis / Drogoul | 2 |
+Sovuthy / Cheab | 1 |
+! "UPRA AIDA" typo in affiliation 4 corrected to "UPR AIDA".
+
+== 769434
+@1 LMI ACROSS, IRD/Thuyloi University, Hanoi, Vietnam
+@2 UMI 209 UMMISCO, IRD/Sorbonne University, Bondy, France
+@3 Université Toulouse Capitole, IRIT, Toulouse, France
+@4 IXXI, ENS Lyon, Lyon, France
+Thai Son / Dang | 1 | sondt2440045@usth.edu.vn
+Arnaud / Grignard | 1,2,4 |
+Elisa / Cueille | 3 |
+Tri / Nguyen-Huu | 1,2,4 |
+Luong Phi / Doan Minh | 1 |
+Anissa / El Idrissi-Feissel | 1 |
+Alexis / Drogoul | 1,2 |
+! Printed "Son Dang Thai"; Sciencesconf "Dang Thai Son", 772136 "Thai Son Dang": family name Dang.
+
+== 765298
+@1 Can Tho University, Can Tho, Vietnam
+Quang Nghi / Huynh | 1 | hqnghi@ctu.edu.vn
+
+== 769924
+@1 G-EAU, Univ Montpellier, AgroParisTech, BRGM, CIRAD, INRAE, Institut Agro, IRD, Montpellier, France
+@2 ACROSS IJL, IRD, TLU
+Léo / Biré | 1 | leo.bire@ird.fr
+Lý Ngọc Thùy / Dương | 2 |
+! Second author printed "Lý Ngọc Thùy Dương": Vietnamese order, family name probably Lý (given name Ngọc Thùy Dương)? Split as printed, to check.
+
+== 769658
+@1 Université Toulouse Capitole, IRIT, Toulouse, France
+@2 CESI, CESI LINEACT, Toulouse, France
+Yves / Bru | 1 | bru.yves@protonmail.com
+Benoit / Gaudou | 1 | benoit.gaudou@ut-capitole.fr
+K. S. / Oberoi | 2 | ksoberoi@cesi.fr
+
+== 773040
+@1 Wrocław University of Science and Technology, Faculty of Architecture, LAM
+Ewa / Tokarska-Gołębiewska | 1 | ewa.tokarska@pwr.edu.pl
+Maciej / Szarejko | 1 |
+
+== 766128
+@1 IJL ACROSS, IRD, Vietnam
+@2 UMI UMMISCO, IRD, France
+Florian / Barbe | 1 | florian.barbe.contact@gmail.com
+Arthur / Brugière | 1,2 |
+
+== 764006
+@1 University of Trento, Department of Industrial Engineering
+Daniele / Proverbio | 1 | daniele.proverbio@unitn.it
+
+== 773025
+@1 Laboratory of Agent Modelling, Faculty of Architecture, Wrocław University of Science and Technology
+@2 Faculty of Medicine, Wrocław University of Science and Technology
+Maciej / Szarejko | 1 | maciej.szarejko@pwr.edu.pl
+Joanna / Hryniewicz | 1,2 |
+
+== 767597
+@1 École normale supérieure de Rennes, Univ. Rennes
+@2 HafenCity Universität Hamburg, City Science Lab
+@3 Institut de Recherche pour le Développement, UMI 209 UMMISCO
+@4 City Science, MIT Media Lab
+Chanattan / Sok | 1,2 | chanattan.sok@ens-rennes.fr
+Rico / Herzog | 2 | rico.herzog@hcu-hamburg.de
+Arnaud / Grignard | 3,4 | arnaud.grignard@ird.fr
+
+== 769275
+@1 Department of Computing and Software Engineering, PKFokam Institute of Excellence, Yaoundé, Cameroon
+@2 Department of Computer Engineering, Fotso Victor University Institute of Technology, Bandjoun, Cameroon
+@3 URIFIA Laboratory, Department of Mathematics and Computer Science, University of Dschang, Cameroon
+Severin Vianey / Kakeu Tuekam | 1,3 | severinkakeu@gmail.com
+Eric / Fotsing | 2,3 | efotsing@gmail.com
+
+== 764978
+@1 UR MIAT, Univ Toulouse, INRAE, Auzeville-Tolosane, France
+@2 UMI 209 UMMISCO, IRD, Sorbonne Université, Paris, France
+@3 IXXI, ENS Lyon, Lyon, France
+@4 CESBIO, Univ Toulouse, CNES, CNRS, INRAE, IRD, Toulouse, France
+@5 IJL ACROSS, IRD, Thuyloi University, Hanoi, Vietnam
+Patrick / Taillandier | 1 | patrick.taillandier@inrae.fr
+Tri / Nguyen-Huu | 2,3 | tri.nguyen-huu@ird.fr
+Alexandre / Bouvet | 4,5 | alexandre.bouvet@ird.fr
+Alexis / Drogoul | 2,5 | alexis.drogoul@ird.fr
+
+== 767475
+@1 ACROSS, IRD, Thuyloi University, Hanoi, Vietnam
+@2 IRIT, Université Toulouse Capitole, Toulouse, France
+@3 UMMISCO, IRD, Sorbonne Université, Paris, France
+@4 LAE, INRAE, Colmar, France
+Benjamin / Pianet | 1 |
+Baptiste / Lesquoy | 1,2 |
+Paul / Saves | 2,3 | paul.saves@ird.fr
+Benoit / Gaudou | 3 |
+J. / Villerd | 4 |
+Nicolas / Verstaevel | 3 |
+O. / Therond | 4 |
+! Affiliation 4 printed "LEA, INRAE, Colmar": corrected to LAE (as in the other MAELIA abstracts).
+
+== 771973
+@1 Wrocław University of Science and Technology, Laboratory of Agent Modelling (LAM)
+Jagoda / Sabaj | 1 | jagoda.sabaj@pwr.edu.pl
+Maciej / Szarejko | 1 | maciej.szarejko@pwr.edu.pl
+Maciej / Kamiński | 1 | maciej.kaminski@pwr.edu.pl
+
+== 769421
+@1 City Science Lab Gipuzkoa, MUBIL, San Sebastián, Spain
+@2 Tecnun, San Sebastián, Spain
+@3 UMI 209 UMMISCO, IRD, Sorbonne Université
+@4 City Science, MIT Media Lab, Massachusetts Institute of Technology
+Pierre / Vaulot | 1,2 | pierre.vaulot@gmail.com
+Zuriñe / Varela Aranguren | 1,2 |
+Naroa / Corretti | 4 |
+Arnaud / Grignard | 3,4 |
+
+== szurlej
+@1 Wrocław University of Science and Technology, Faculty of Architecture, Wrocław, Poland
+Mikołaj / Szurlej | 1 |
+! No email in the abstract.
+
+== 769659
+@1 AgroParisTech, CRNH-IdF, UMR914 Nutrition Physiology and Ingestive Behavior, Paris, France
+@2 MIAT, University of Toulouse, INRA, 31320, Castanet-Tolosan, France
+Gregor / Stolte | 1 |
+Nicolas / Darcel | 1 | nicolas.darcel@agroparistech.fr
+Patrick / Taillandier | 2 |
+
+== 764830
+@1 UMI UMMISCO, IRD, France
+@2 IJL ACROSS, IRD, Vietnam
+@3 IRIT, Université Toulouse 1 Capitole, France
+Arthur / Brugière | 1,2 | arthur.brugiere@ird.fr
+Baptiste / Lesquoy | 2,3 |
+
+== 769765
+@1 Laboratoire de Géographie et d'Aménagement de Montpellier (LAGAM), Département de Géographie, Université de Montpellier Paul-Valéry, 34199 Montpellier Cedex 5, France
+@2 UMR ESPACE-DEV, Institut de Recherche pour le Développement (IRD), Maison de la Télédétection, 500 rue Jean-François Breton, 34393 Montpellier Cedex 05, France
+Noé / Carles | 1 | noe.carles1@gmail.com
+Kevin / Chapuis | 2 | kevinchapuis@gmail.com
+F. / Leone | 1 |
+M. / Gherardi | 1 |
+
+== 769902
+@1 ITESO, Electronic Engineering, Computational Systems Engineering
+@2 Laboratorio de Ciencia de la Ciudad, Centro Universitario de Tlajomulco, Universidad de Guadalajara, México
+Kenneth E. / Castillo García | 1 | kenneth.castillo@iteso.mx
+N. / Navarro Valenzuela | 1 | nicolas.navarro@iteso.mx
+J. Á. / León Pérez | 1 | angel.leon@iteso.mx
+H. / Mirto Abarca | 1 | hector.mirto@iteso.mx
+Gamaliel / Palomo-Briones | 1,2 |
+
+== 768531
+Jelle / Biegel | | jellebiegel@gmail.com
+! No affiliation printed (only "A. Jelle Biegel Msc., jellebiegel@gmail.com", with the template's "A." left in). HAL needs an affiliation: ask the author or take it from Sciencesconf.
+
+== 769672
+@1 LAE, Université de Lorraine, INRAE, Colmar, France
+Mounir / Seghouani | 1 | mounir.seghouani@inrae.fr
+M. / Dardonville | 1 |
+O. / Therond | 1 |
+
+== 776710
+@1 City Science, MIT Media Lab
+Ariel / Noyman | 1 | noyman@mit.edu
